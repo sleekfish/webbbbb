@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Beautiful Girl ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --red: #d63447; --pink: #fce4ec; }
+
+    body {
+      margin: 0; background: var(--pink);
+      font-family: 'Quicksand', sans-serif;
+      height: 100vh; width: 100vw;
+      display: flex; justify-content: center; align-items: center;
+      overflow: hidden;
+    }
+
+    /* Music Button */
+    .music-box {
+      position: fixed; top: 20px; right: 20px; z-index: 2000;
+      background: white; padding: 10px 20px; border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1); cursor: pointer;
+      display: flex; align-items: center; gap: 10px; border: 2px solid var(--red);
+    }
+
+    /* Step System */
+    .step {
+      display: none; width: 90%; max-width: 420px; text-align: center;
+      z-index: 100; animation: slideUp 0.8s ease-out;
+    }
+    .step.active { display: flex; flex-direction: column; align-items: center; }
+
+    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* FIXED 3D JUMPING HEART */
+    .heart-wrapper {
+      height: 100px; width: 100px;
+      display: flex; justify-content: center; align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .heart-3d {
+      width: 50px; height: 50px; background: var(--red);
+      transform: rotate(-45deg); position: relative;
+      animation: heartJump 0.6s infinite alternate cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: -10px 10px 30px rgba(214, 52, 71, 0.3);
+    }
+    .heart-3d::before, .heart-3d::after {
+      content: ""; width: 50px; height: 50px; background: var(--red);
+      border-radius: 50%; position: absolute;
+    }
+    .heart-3d::before { top: -25px; left: 0; }
+    .heart-3d::after { left: 25px; top: 0; }
+
+    @keyframes heartJump {
+      from { transform: rotate(-45deg) scale(1); }
+      to { transform: rotate(-45deg) scale(1.2) translateY(-10px); }
+    }
+
+    /* Cards */
+    .promise-card {
+      background: white; padding: 15px 20px; border-radius: 20px; width: 95%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05); margin: 8px 0;
+      border-left: 6px solid var(--red);
+    }
+    .promise-card h3 { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--red); margin: 0; }
+    .promise-card p { font-size: 1rem; color: #555; margin: 5px 0 0 0; }
+
+    /* Envelope */
+    .envelope-container { position: relative; width: 280px; height: 160px; background: #f87171; margin-top: 50px; cursor: pointer; border-radius: 0 0 10px 10px; }
+    .flap { position: absolute; top: 0; width: 0; height: 0; border-left: 140px solid transparent; border-right: 140px solid transparent; border-top: 100px solid #ef4444; transform-origin: top; transition: 0.6s; z-index: 3; }
+    .open .flap { transform: rotateX(180deg); }
+    .letter { position: absolute; bottom: 5px; left: 5%; width: 90%; height: 140px; background: white; transition: 0.8s; z-index: 2; padding: 20px; box-sizing: border-box; }
+    .open .letter { transform: translateY(-160px); height: 350px; z-index: 4; box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+    .letter-content { font-family: 'Dancing Script', cursive; font-size: 1.3rem; text-align: left; line-height: 1.5; color: #333; overflow-y: auto; height: 100%; }
+
+    /* Final Image */
+    .final-img {
+      width: 200px; height: 200px; object-fit: cover; border-radius: 20px;
+      border: 5px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      margin: 15px 0;
+    }
+
+    .btn { background: var(--red); color: white; padding: 14px 30px; border-radius: 50px; border: none; font-weight: 600; cursor: pointer; margin-top: 20px; }
+    .wave-heart { position: fixed; bottom: -60px; animation: riseUp 4s linear forwards; pointer-events: none; z-index: 1000; }
+    @keyframes riseUp { to { transform: translateY(-120vh) rotate(360deg); opacity: 0; } }
+  </style>
+</head>
+<body>
+
+<div class="music-box" onclick="toggleMusic()">
+  <span id="mute-icon">🎵</span>
+  <small id="music-text">Play Our Song</small>
+</div>
+
+<audio id="myAudio" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div id="step1" class="step active">
+  <div class="heart-wrapper"><div class="heart-3d"></div></div>
+  <h1 style="font-family:'Dancing Script'; font-size: 3rem; color:var(--red);">Eshikaa ❤️</h1>
+  <p>"I found a girl... beautiful and sweet." 🎶</p>
+  <button class="btn" onclick="startApp()">Enter My Heart 💖</button>
+</div>
+
+<div id="step2" class="step">
+  <h2 style="font-family:'Dancing Script'; font-size: 2.5rem;">Will you be mine?</h2>
+  <p>I still choose you, through everything.</p>
+  <div style="display:flex; gap:15px;">
+    <button class="btn" onclick="nextStep(3)">Yes, always 💖</button>
+    <button id="noBtn" class="btn" style="background:#ccc; color:#666;" onmouseover="moveNo()">No 😜</button>
+  </div>
+</div>
+
+<div id="step3" class="step">
+  <h2 style="font-family:'Dancing Script';">My Promises</h2>
+  <div class="promise-card"><h3>I Promise to Listen</h3><p>To your heart, always.</p></div>
+  <div class="promise-card"><h3>I Promise to Protect</h3><p>Your smile and your peace.</p></div>
+  <div class="promise-card"><h3>I Promise to Stay</h3><p>By your side, forever.</p></div>
+  <button class="btn" onclick="nextStep(4)">One last thing... 💌</button>
+</div>
+
+<div id="step4" class="step">
+  <h2 style="font-family:'Dancing Script';">Open My Heart</h2>
+  <div class="envelope-container" id="env" onclick="this.classList.add('open')">
+    <div class="flap"></div>
+    <div class="letter">
+      <div class="letter-content">
+        <br>"To my Khucupuchu,"<br>
+        I know 'sorry' doesn't automatically dry your tears, but I want you to know how much I regret hurting you. My goal was always to love you,
+        but somewhere along the way, I let my mistakes get in the way.
+        I’m so sorry for making you cry. You are my world, and I promise to do better because you are worth everything to me.". ❤️<br><br>
+        <center><button class="btn" onclick="celebrate()">I Forgive You ❤️</button></center>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="step5" class="step">
+  <img src="img.jpeg" class="final-img" alt="Us">
+  <h1 style="font-family:'Dancing Script'; font-size: 2.8rem; color:var(--red);">Thank You 🥰</h1>
+  <p>I'm never letting you go.</p>
+  <div class="heart-wrapper"><div class="heart-3d"></div></div>
+</div>
+
+<script>
+  const audio = document.getElementById('myAudio');
+  function toggleMusic() {
+    if (audio.paused) { audio.play(); document.getElementById('mute-icon').innerText = "🔊"; }
+    else { audio.pause(); document.getElementById('mute-icon').innerText = "🔈"; }
+  }
+  function startApp() { audio.play().catch(e => {}); nextStep(2); }
+  function nextStep(n) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + n).classList.add('active');
+  }
+  function moveNo() {
+    const b = document.getElementById('noBtn');
+    b.style.position = 'fixed';
+    b.style.left = Math.random() * 70 + 'vw';
+    b.style.top = Math.random() * 70 + 'vh';
+  }
+  function celebrate() {
+    nextStep(5);
+    setInterval(() => {
+      const h = document.createElement('div');
+      h.className = 'wave-heart';
+      h.innerHTML = "❤️";
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = Math.random() * 30 + 15 + 'px';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 4000);
+    }, 70);
+  }
+</script>
+</body>
+</html>
